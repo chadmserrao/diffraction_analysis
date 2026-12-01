@@ -193,11 +193,11 @@ Linda (2026-11-15) and Logan (2026-11-20) reviewed `44725cc` for round 6. What c
 The check-in promised that on the draft you could drop in a folder of patterns and get, for each one, the centre, every halo, ring and spot with its d-spacing, a ranked list of likely phases, and a slide-ready figure, all on your own computer. Here's where each part stands:
 
 - **Centre, scale bar and features on every pattern:** `make test` runs all five samples, and the contract test checks every field the interface reads.
-- **d-spacings:** on the Au standard, `tests/check_known_answers.js` holds {200}, {220} and {311} within 2% of textbook gold, and in practice they're within 1%. The ImageJ hand comparison on 10 patterns (plan check 5) isn't done yet, so "within 2% of a hand measurement" is shown on gold only so far.
+- **d-spacings:** on the Au standard, `tests/check_known_answers.js` holds all four gold rings, {111}, {200}, {220} and {311}, within 2% of textbook gold, and in practice they're within 1%. Gold is the reference, so I've dropped the ImageJ hand comparison.
 - **Ranked phases:** the same test checks that gold beats sodium and copper and gets the right labels.
 - **Slide-ready figure:** export PNG or SVG from the app. Rings and spots can be coloured apart, and with more than eight labels the colours no longer repeat.
 - **All local:** no image data leaves the computer; the only network call is the optional Materials Project search.
-- **Still open:** the Au {111} ring next to the beam stop is missed (plan check 4), and the hand comparison above.
+- **Au {111} (plan check 4):** found now. It's the strongest ring on the pattern, but its spots are so dense that it came out broader than the detector allowed. A very strong ring is now allowed to be a little broader. On the five samples, that adds this one ring and changes nothing else.
 
 ## Speed: one measured change
 

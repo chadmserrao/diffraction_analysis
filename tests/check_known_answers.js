@@ -7,7 +7,7 @@ const FILE = 'samples/250203_HC_cryo_0.05V_newEL_0003.tif'; // Au standard, 5 1/
 const A_AU = 0.40782; // nm, gold's lattice constant at room temperature
 const hkl = (h, k, l) => ({ label: `{${h}${k}${l}}`, d: A_AU / Math.hypot(h, k, l) });
 const AU = [hkl(1, 1, 1), hkl(2, 0, 0), hkl(2, 2, 0), hkl(3, 1, 1), hkl(2, 2, 2)];
-const MUST = ['{200}', '{220}', '{311}']; // {111} sits next to the beam stop and is a known miss (plan check 4)
+const MUST = ['{111}', '{200}', '{220}', '{311}']; // {111} was missed until 2026-11-30 (plan check 4)
 const TOL = 0.02; // PROMPT.md check 5: d within 2%
 
 let fail = 0;
