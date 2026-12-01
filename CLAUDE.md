@@ -7,7 +7,7 @@ These are the things the code doesn't tell you. Read `PROMPT.md` for the task an
 - A wrong d-spacing that looks plausible is the worst failure: a scientist will put it on a slide. Treat any change to a radius, centre, calibration or feature kind as a change to results.
 - Results must not change unless that's the point of the change. Check with `make bench BENCH_ARGS="--check bench/key.json"`. Regenerate the key (`--save bench/key.json`) only on purpose, and say why in `WORKLOG.md`.
 - A new test doesn't count until it has been seen failing on a planted defect. Plant it, run the test, restore the code, and write down what happened.
-- The Au {111} ring next to the beam stop is a known miss (plan check 4). Don't loosen a test to hide it.
+- Don't loosen a test to make it pass. When the Au {111} ring was missed, the fix went into the detector and the test got stricter.
 
 ## How to run things
 

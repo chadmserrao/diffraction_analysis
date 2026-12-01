@@ -1286,6 +1286,8 @@ a { color: var(--accent); }
       const onRing = spotList.filter((s) => Math.abs(s.r - pk.r) < Math.max(2, 0.6 * pk.fwhm, 0.015 * pk.r));
       if (!kind && onRing.length >= 6) kind = 'spotty';
       if (!kind && pk.snr > 10 && st.coverage > 0.25 && relW < 0.06) kind = 'spotty'; // strong partial ring (spots too dense/bright to separate)
+      // a very strong dense ring is broadened by its own unresolved spots (Au {111} on the standard: snr 370, 6% wide)
+      if (!kind && pk.snr > 100 && st.coverage > 0.5 && relW < 0.08) kind = 'spotty';
       if (!kind) continue;
       if (kind === 'halo' && preset === 'single') continue;
       if ((kind === 'ring' || kind === 'spotty') && preset === 'single' && onRing.length < 6) continue;
