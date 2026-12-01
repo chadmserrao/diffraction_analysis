@@ -298,6 +298,16 @@ Linda (2026-11-15) and Logan (2026-11-20) reviewed `44725cc`. The README's "Resp
 - **CLAUDE.md** and the **`/verify-change` skill** are new. I ran the skill in a fresh `claude -p` session; its report is in `docs/referee/verify-change-run.md`.
 - **Not verified:** the sliders by hand (I checked the label and starting value in the page, and the direction by reading the code), and the calibrate dialog in Safari or Firefox.
 
+## 2026-11-30: The capstone draft (9a, 9b)
+
+- **"+ Ring" says how far it moved.** When a click snaps by a pixel or more, the message gives the distance and the percentage, so a snap onto a neighbouring bump is visible. Checked in the browser: "Snapped to the nearest ring peak, 1.1 px (0.3%) from the click."
+- **New check in the contract test:** a click midway between two detected rings never jumps past the snap window. Widened the window to half the radius as a planted defect: it failed (26 px past), then I restored it.
+- **Colours stop repeating** past eight ring or spot labels under Colour by feature type. Extra shades step through the same blue or orange band, in hex so the colour pickers take them. Checked in Node (20 of each, all different) and in the browser (15 labels, 15 colours).
+- **Old `diffraction_tool/` paths** fixed in `tests/check_crystal.js` and `tools/build_library.py`.
+- **README:** new section "The 30 November draft: what it claims, and the evidence".
+- **Checked:** `make verify` passes, and `make bench --check bench/key.json` shows every result unchanged.
+- **Not done:** the ImageJ hand comparison (plan check 5) and the Au {111} miss (plan check 4).
+
 ## Open items
 
 - [ ] Apply the slide conventions as defaults (items 1–6 above).
@@ -307,13 +317,13 @@ Linda (2026-11-15) and Logan (2026-11-20) reviewed `44725cc`. The README's "Resp
 - [ ] Test opening `dist/` directly from disk (file://). The preview browser could not open local files.
 - [ ] Consider regenerating the Materials Project API key, since it was pasted in chat.
 - [ ] Run the hand comparison: measure 10 patterns in ImageJ, one or more of each feature type plus the Au standard; d within 2% (PROMPT.md, check 5).
-- [ ] Update the old `diffraction_tool/` paths left in `tests/check_crystal.js` and `tools/build_library.py` (`tests/regression.js` is done).
+- [x] Update the old `diffraction_tool/` paths left in `tests/check_crystal.js` and `tools/build_library.py` (`tests/regression.js` is done).
 - [ ] Split `analyze` in `imageproc.js` into one file per step once a step needs to change on its own (code review, 2026-10-20).
-- [ ] Update the capstone repository on the course companion: it still lists `tem-search-twin`.
+- [x] Update the capstone repository on the course companion: it still lists `tem-search-twin`.
 - [ ] Add expected d-spacings to `tests/sample_cases.json` once the ImageJ hand comparison is done (test review, Linda).
-- [ ] "+ Ring" message: say how far the ring moved when it snaps (referee, 2026-11-20).
-- [ ] Contract test: probe a "+ Ring" click between two rings, not only outside the profile (referee, 2026-11-20).
-- [ ] Colour by feature type: avoid repeating a shade when there are more than 8 ring labels (referee, 2026-11-20).
+- [x] "+ Ring" message: say how far the ring moved when it snaps (referee, 2026-11-20).
+- [x] Contract test: probe a "+ Ring" click between two rings, not only outside the profile (referee, 2026-11-20).
+- [x] Colour by feature type: avoid repeating a shade when there are more than 8 ring labels (referee, 2026-11-20).
 - [x] ~~Add a short built-in walkthrough~~: cut in the check-in (2026-11-18); the hover hints and help stay. Colour by feature type is done (2026-11-09).
 
 ## How to rebuild and test
