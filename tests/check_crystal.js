@@ -1,7 +1,7 @@
 // Checks that need no microscope data, so they also run on GitHub (make check).
 // The annotator matches measured rings against spacings that crystal.js computes
 // from the Materials Project library; these checks pin both down on two textbook
-// cases. Run from anywhere:  node diffraction_tool/tests/check_crystal.js
+// cases. Run from anywhere:  node tests/check_crystal.js (or make check)
 const DP = require('./load.js'); const fs = require('fs'); const path = require('path');
 (0, eval)(fs.readFileSync(path.join(__dirname, '..', 'src', 'library_refl.js'), 'utf8'));
 const C = DP.crystal;

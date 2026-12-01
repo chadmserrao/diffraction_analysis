@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the offline phase library embedded in the web app from the Materials Project API.
 
-Usage:  MP_API_KEY=... python3 tools/build_library.py      (or put MP_API_KEY in diffraction_tool/.env)
+Usage:  MP_API_KEY=... python3 tools/build_library.py      (or put MP_API_KEY in .env)
 Writes src/library_data.js. Standard library only.
 """
 import itertools, json, os, sys, time, urllib.parse, urllib.request
@@ -26,7 +26,7 @@ def key():
             if line.startswith('MP_API_KEY='):
                 k = line.split('=', 1)[1].strip()
     if not k:
-        sys.exit('Set MP_API_KEY or create diffraction_tool/.env')
+        sys.exit('Set MP_API_KEY or create .env')
     return k
 
 

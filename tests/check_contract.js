@@ -43,6 +43,11 @@ const num = (v) => typeof v === 'number' && Number.isFinite(v);
   const rings = a.features.filter((f) => f.kind === 'ring' || f.kind === 'halo');
   const snapErr = Math.max(0, ...rings.flatMap((f) => [-2, 2].map((d) => Math.abs(DP.snapRing(a.profile, f.r + d).r - f.r))));
   check(rings.length > 0 && snapErr < 0.5, `+ Ring: a click 2 px off a detected ring snaps onto it (${rings.length} rings, worst ${snapErr.toFixed(2)} px)`);
+  // A click midway between two detected rings never jumps further than the snap window, max(8 px, 5% of r).
+  const rr = rings.map((f) => f.r).sort((x, y) => x - y);
+  const mids = rr.slice(1).map((r, i) => (r + rr[i]) / 2).filter((m, i) => rr[i + 1] - rr[i] > 4);
+  const jump = Math.max(0, ...mids.map((m) => Math.abs(DP.snapRing(a.profile, m).r - m) - Math.max(8, 0.05 * m)));
+  check(mids.length > 0 && jump <= 0.5, `+ Ring: a click between two rings stays within the snap window (${mids.length} clicks, worst ${jump.toFixed(2)} px past it)`);
   check(DP.snapRing(a.profile, 5).snapped === false && DP.snapRing(a.profile, 5).r === 5, '+ Ring: with no ring peak near the click, the ring stays where it was clicked');
 
   console.log(fail ? fail + ' FAILED' : 'ALL PASSED');

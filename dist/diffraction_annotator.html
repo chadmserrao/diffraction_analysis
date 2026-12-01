@@ -1869,6 +1869,15 @@ self.onmessage = async (ev) => {
   // "Colour by feature type": rings and halos in shades of blue, spots and spot pairs in shades of orange
   const RING_SHADES = ['#00b0f0', '#9ad0ff', '#40e0d0', '#4f7cff', '#c8e7ff', '#2bb5a8', '#7fb3ff', '#1e90ff'];
   const SPOT_SHADES = ['#ff9500', '#ffc000', '#ff3b30', '#ffd1a1', '#f4a261', '#e9c46a', '#ff6f3c', '#ffe08a'];
+  // past the eight hand-picked shades, step through the same hue band so no two labels share a colour
+  function kindShade(ring, n) {
+    const shades = ring ? RING_SHADES : SPOT_SHADES;
+    if (n < shades.length) return shades[n];
+    const [h0, h1] = ring ? [175, 235] : [10, 50], k = n - shades.length;
+    const h = h0 + ((k * 0.618034) % 1) * (h1 - h0), l = 45 + (k % 3) * 12;
+    const a = 0.85 * Math.min(l, 100 - l) / 100, f = (m) => { const q = (m + h / 30) % 12, v = l / 100 - a * Math.max(-1, Math.min(q - 3, 9 - q, 1)); return Math.round(255 * v).toString(16).padStart(2, '0'); };
+    return '#' + f(0) + f(8) + f(4); // hex, because the colour pickers only take #rrggbb
+  }
   const isRingKind = (k) => k === 'ring' || k === 'halo' || k === 'spotty';
   const PALETTE = ['#ffffff', '#ffc000', '#ff3b30', '#34c759', '#00b0f0', '#ff66cc', '#ff9500', '#a78bfa', '#7cfc00', '#40e0d0', '#ffd1dc', '#f4a261', '#9ad0ff', '#e9c46a', '#c77dff', '#b5e48c'];
   const EXT = ['tif', 'tiff', 'dm3', 'dm4', 'png', 'jpg', 'jpeg', 'bmp'];
@@ -2131,7 +2140,7 @@ self.onmessage = async (ev) => {
       let style = saved;
       if (used.has(saved.color.toLowerCase())) { const free = PALETTE.find((c) => !used.has(c)); if (free) style = Object.assign({}, saved, { color: free }); }
       used.add(style.color.toLowerCase());
-      if (SET.style.colorBy === 'kind') { const ring = isRingKind(fs[0].kind), shades = ring ? RING_SHADES : SPOT_SHADES; style = Object.assign({}, style, { color: shades[(ring ? nRing++ : nSpot++) % shades.length] }); }
+      if (SET.style.colorBy === 'kind') { const ring = isRingKind(fs[0].kind), shades = ring ? RING_SHADES : SPOT_SHADES; style = Object.assign({}, style, { color: kindShade(ring, ring ? nRing++ : nSpot++) }); }
       return { label, feats: fs, dMeas, dRef, style };
     });
     return out;
@@ -2635,6 +2644,7 @@ self.onmessage = async (ev) => {
     const c = im.center, r0 = Math.hypot(p.x - c.x, p.y - c.y);
     const snap = DP.snapRing(im.profile, r0), best = snap.r;
     if (!snap.snapped) toast('No ring peak near the click: the ring was placed where you clicked.');
+    else if (Math.abs(best - r0) >= 1) toast(`Snapped to the nearest ring peak, ${Math.abs(best - r0).toFixed(1)} px (${(Math.abs(best - r0) / r0 * 100).toFixed(1)}%) from the click.`);
     const feat = { kind: 'ring', r: best, fwhm: 0, points: [], uid: 'u' + (++uid), source: 'manual', visible: true, assign: null, custom: '' };
     im.features.push(feat); recomputeD(im); if (SET.autoAssign) autoAssign(im);
     S.selFeat = feat.uid; renderAll();
